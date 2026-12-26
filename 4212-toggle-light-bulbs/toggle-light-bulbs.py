@@ -1,14 +1,15 @@
 class Solution:
     def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
-        d={}
+        d=[None]*101
         for i in bulbs:
-            if i not in d:
+            if d[i] is None:
                 d[i]=0
             d[i]+=1
         ans=[]
-        for k,v in d.items():
-            if v%2!=0:
+        for i in range(len(d)):
+            k=i
+            v=d[i]
+            if v is not None and v%2!=0:
                 ans.append(k)
-        ans.sort()
         return ans
                 
